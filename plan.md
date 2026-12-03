@@ -8,7 +8,7 @@ This guide is the full plan:
 - the architecture and the workflows in depth
 - a phase-by-phase build where every phase is **Learn → Build → Check → Explain**
 
-**How we'll work:** you write the code. I explain each concept before we build it, review what you write, and unblock you. Each phase ends with a short "explain it" note in your own words. Those notes become your README and interview prep.
+**How we'll work (updated in Phase 0):** I scaffold the code, with comments explaining the *why*. You study it, run the checks and answer concept questions. You learn the syntax of high-frequency tools (docker compose, git, uv, curl, psql, basic SQL) by heart and type those commands yourself. Each phase ends with a short "explain it" note in your own words. Those notes become your README and interview prep.
 
 **On approval:**
 1. Save this guide to the project root as `plan.md`. `ideas.md` stays untouched.
@@ -496,10 +496,12 @@ Starting targets; adjust them after the baseline.
   - **Embedding dimension is locked into the `vector(N)` column.** Changing models means re-embedding (cheap at this size).
   - **Anthropic has no embeddings API**, so embeddings need a second provider.
   - **Citations can't be combined with structured-output mode in one call.** When feeding a cited answer into `/verify`, send the plain text.
-  - **n8n 2.0:**
-    - the Python Code node now needs task runners
+  - **n8n 3.x** (pinned 3.4.3; 3.x went stable in late Nov 2026, and the 2.0 notes below still apply unless 3.x changed them, so re-check in Phase 5):
+    - the Python Code node needs task runners; stdlib and third-party imports are blocked unless allowed (`N8N_RUNNERS_STDLIB_ALLOW`, `N8N_RUNNERS_EXTERNAL_ALLOW`)
     - Local File Trigger and Execute Command are off by default
-    - Code nodes can't read env vars
+    - Code nodes can't read env vars (`N8N_BLOCK_ENV_ACCESS_IN_NODE`, `N8N_BLOCK_RUNNER_ENV_ACCESS`)
+    - the Slack credential requires the app's signing secret (new in 3.0)
+    - legacy nodes removed in 3.0: Function, Cron, Item Lists, Read PDF and others
     - the full Insights dashboard is paid-only on self-hosted
   - **Slack needs a public URL** to reach n8n, so you need a tunnel.
   - **Scrub exported workflow JSON** for keys pasted into HTTP nodes.
@@ -539,7 +541,7 @@ Starting targets; adjust them after the baseline.
 - Staff front end: **Slack** (free and easy for a demo). Mention Teams as the government-realistic swap.
 - Embeddings: **an API model** to start; the local model is a later experiment.
 - Hosting: **local Docker + video**. A hosted demo is optional and needs spend caps.
-- Working style: **you write the code and I guide and review.** Revisit after a few phases; the alternative is that I scaffold each phase and you study and extend it.
+- Working style: **I scaffold, you study, run and explain** (switched from "you write the code" during Phase 0, to move faster). You learn high-frequency syntax (docker compose, git, uv, curl, psql, basic SQL) by heart and type those commands yourself.
 
 ## Verification (definition of done)
 - `docker compose up` from a clean clone, with only `.env` filled in, runs the whole stack.
