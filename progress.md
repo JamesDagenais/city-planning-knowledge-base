@@ -13,9 +13,9 @@
 - [x] Compose stack scaffolded (`docker-compose.yml`, `.env.example`, `db/init/001_extensions.sql`)
 
 ## Day 1 (Fri Dec 4): finish Phase 0, then Phase 1 data
-- [ ] `docker compose up -d --build` starts all four services, and `/health` returns 200
-- [ ] `\dx` lists the `vector` extension
-- [ ] An n8n HTTP node gets 200 from `http://kb-service:8000/health`
+- [x] `docker compose up -d --build` starts all four services, and `/health` returns 200
+- [x] `\dx` lists the `vector` extension
+- [x] An n8n HTTP node gets 200 from `http://kb-service:8000/health`
 - [ ] API keys are in `.env`: Anthropic, plus an embeddings provider (Voyage or OpenAI)
 - [ ] `data/facts.yaml` is written
 - [ ] About 60 docs are generated in `data/docs/`, with the seeded edge cases, and each has been skimmed
