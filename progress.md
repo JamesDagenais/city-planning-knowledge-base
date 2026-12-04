@@ -18,7 +18,7 @@
 - [x] An n8n HTTP node gets 200 from `http://kb-service:8000/health`
 - [x] API keys are in `.env`: Anthropic, plus an embeddings provider (Voyage or OpenAI)
 - [x] `data/facts.yaml` is written
-- [ ] About 60 docs are generated in `data/docs/`, with the seeded edge cases, and each has been skimmed
+- [x] About 60 docs are generated in `data/docs/`, with the seeded edge cases, and each has been skimmed
 - [ ] Explain note: `docs/notes/phase-0.md`
 
 ## Day 2 (Sat Dec 5): Phase 1 test data, then Phase 2 ingestion
