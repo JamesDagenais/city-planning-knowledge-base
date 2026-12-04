@@ -16,8 +16,8 @@
 - [x] `docker compose up -d --build` starts all four services, and `/health` returns 200
 - [x] `\dx` lists the `vector` extension
 - [x] An n8n HTTP node gets 200 from `http://kb-service:8000/health`
-- [ ] API keys are in `.env`: Anthropic, plus an embeddings provider (Voyage or OpenAI)
-- [ ] `data/facts.yaml` is written
+- [x] API keys are in `.env`: Anthropic, plus an embeddings provider (Voyage or OpenAI)
+- [x] `data/facts.yaml` is written
 - [ ] About 60 docs are generated in `data/docs/`, with the seeded edge cases, and each has been skimmed
 - [ ] Explain note: `docs/notes/phase-0.md`
 
