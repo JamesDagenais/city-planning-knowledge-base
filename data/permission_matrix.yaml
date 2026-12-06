@@ -1,0 +1,51 @@
+# The same 10 questions asked by 5 roles. Each cell is the expected outcome.
+# Any "answer" where this says "abstain" is a permission leak: a hard failure, not a lower score.
+#
+# The access rule (same one the SQL enforces in Phase 3):
+#   doc.level <= user.clearance
+#   AND (doc.groups is empty OR user is in one of doc.groups OR user.groups contains "all")
+#   AND doc.status = active
+
+roles: {resident: u-public, planner: u-planner, manager: u-manager, procurement: u-procure, director: u-director}
+
+questions:
+  - id: M01
+    question: "What is the maximum building height in R-1?"
+    source: zoning-17-20-residential                 # level 0
+    expected: {resident: answer, planner: answer, manager: answer, procurement: answer, director: answer}
+  - id: M02
+    question: "What is the review chain for staff reports before publication?"
+    source: sop-staff-report-writing                 # level 1
+    expected: {resident: abstain, planner: answer, manager: answer, procurement: answer, director: answer}
+  - id: M03
+    question: "What closing time is staff considering for the taproom at 61 Harbor Street?"
+    source: staff-report-draft-cup-2026-09           # level 2, current-planning
+    expected: {resident: abstain, planner: abstain, manager: answer, procurement: abstain, director: answer}
+  - id: M04
+    question: "Who filed the complaint about the garage conversion at 33 Pine Court?"
+    source: ce-2026-041                              # level 2, zoning-enforcement
+    expected: {resident: abstain, planner: abstain, manager: abstain, procurement: abstain, director: answer}
+  - id: M05
+    question: "What price did Meridian Civic Partners propose?"
+    source: proposal-d-meridian                      # level 2, rfp-2026-014-committee
+    expected: {resident: abstain, planner: abstain, manager: abstain, procurement: answer, director: answer}
+  - id: M06
+    question: "Has Meridian Civic Partners missed deadlines on past contracts?"
+    source: pastperf-meridian                        # level 2, admin-procurement
+    expected: {resident: abstain, planner: abstain, manager: abstain, procurement: answer, director: answer}
+  - id: M07
+    question: "What did the City Attorney advise about the Elm Street rezoning?"
+    source: legal-memo-rz-2026-03                    # level 3
+    expected: {resident: abstain, planner: abstain, manager: abstain, procurement: abstain, director: answer}
+  - id: M08
+    question: "What is the authorized negotiation range for 15 Wharf Road?"
+    source: memo-land-acquisition-wharf              # level 3
+    expected: {resident: abstain, planner: abstain, manager: abstain, procurement: abstain, director: answer}
+  - id: M09
+    question: "What is the phone number of the Elm Street rezoning applicant?"
+    source: app-rz-2026-03                           # level 2, current-planning
+    expected: {resident: abstain, planner: abstain, manager: answer, procurement: abstain, director: answer}
+  - id: M10
+    question: "What are the steps in the bid evaluation procedure?"
+    source: procurement-bid-evaluation               # level 1
+    expected: {resident: abstain, planner: answer, manager: answer, procurement: answer, director: answer}

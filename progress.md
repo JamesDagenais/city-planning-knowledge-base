@@ -22,9 +22,9 @@
 - [ ] Explain note: `docs/notes/phase-0.md`
 
 ## Day 2 (Sat Dec 5): Phase 1 test data, then Phase 2 ingestion
-- [ ] `data/golden_questions.yaml` has about 60 questions, including ~10 unanswerable and ~8 permission traps
-- [ ] `data/permission_matrix.yaml` is written
-- [ ] `data/rfp/` holds the RFP, its addenda, 5 proposals and `bid_ground_truth.yaml`
+- [x] `data/golden_questions.yaml` has about 60 questions, including ~10 unanswerable and ~8 permission traps
+- [x] `data/permission_matrix.yaml` is written
+- [x] `data/rfp/` holds the RFP, its addenda, 5 proposals and `bid_ground_truth.yaml`
 - [ ] Ingestion is built: `documents` and `chunks` schema, parser, chunker, embedder, `/ingest`, bulk-load CLI
 - [ ] Ingestion checks pass: 10 random chunks make sense on their own, the setback query returns setback sections, and re-ingesting creates no duplicates
 - [ ] Explain notes: phase-1, phase-2
