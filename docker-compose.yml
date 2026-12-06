@@ -36,6 +36,10 @@ services:
       # Host is "postgres", the service name above. Phase 3 swaps this user for a
       # limited app role, because Row-Level Security doesn't apply to superusers.
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      VOYAGE_API_KEY: ${VOYAGE_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    volumes:
+      - ./data:/data:ro,Z   # the corpus, read-only, for `python cli.py ingest /data`
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

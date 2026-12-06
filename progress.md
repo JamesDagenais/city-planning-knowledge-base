@@ -25,9 +25,9 @@
 - [x] `data/golden_questions.yaml` has about 60 questions, including ~10 unanswerable and ~8 permission traps
 - [x] `data/permission_matrix.yaml` is written
 - [x] `data/rfp/` holds the RFP, its addenda, 5 proposals and `bid_ground_truth.yaml`
-- [ ] Ingestion is built: `documents` and `chunks` schema, parser, chunker, embedder, `/ingest`, bulk-load CLI
-- [ ] Ingestion checks pass: 10 random chunks make sense on their own, the setback query returns setback sections, and re-ingesting creates no duplicates
-- [ ] Explain notes: phase-1, phase-2
+- [x] Ingestion is built: `documents` and `chunks` schema, parser, chunker, embedder, `/ingest`, bulk-load CLI
+- [x] Ingestion checks pass: 10 random chunks make sense on their own, the setback query returns setback sections, and re-ingesting creates no duplicates
+- [x] Explain notes: phase-1, phase-2
 
 ## Day 3 (Sun Dec 6): Phase 3 retrieval, then Phase 4 answers
 - [ ] `/retrieve` does hybrid search (vector, keyword, RRF), filters by permissions and current version, and connects as a limited app role with RLS on

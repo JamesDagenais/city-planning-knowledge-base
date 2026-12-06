@@ -6,6 +6,11 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "pgvector>=0.5.1",
     "psycopg[binary]>=3.3.9",
+    "pymupdf4llm>=2.2",
+    "python-multipart>=0.0.34",
+    "pyyaml>=6.0.4",
     "uvicorn>=0.55.0",
 ]
