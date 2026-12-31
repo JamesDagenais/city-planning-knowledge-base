@@ -1,0 +1,819 @@
+{
+  "id": "askKb00000000001",
+  "name": "sub: ask_kb",
+  "nodes": [
+    {
+      "id": "about",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -440
+      ],
+      "parameters": {
+        "content": "## ask_kb\nThe question pipeline, shared by the public chat and Slack: **answer → verify → log → reply**.\n\nThe caller decides *who* is asking (`user_id`). kb-service decides what that person may see. Every path ends in `Log run`, so no reply goes out unrecorded.\n\nIn: `workflow, user_id, question, started_at`. Out: `reply, outcome, max_level, run_id`.",
+        "width": 620,
+        "height": 220
+      }
+    },
+    {
+      "id": "question",
+      "name": "Question",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "answer",
+      "name": "Answer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://kb-service:8000/answer",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ question: $json.question, user_id: $json.user_id }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "answered-",
+      "name": "Answered?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        -100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.outcome === 'answered' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "verify",
+      "name": "Verify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        -200
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://kb-service:8000/verify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ answer: $json.answer, user_id: $('Question').item.json.user_id, cited_ids: $json.citations.map(c => c.chunk_id), retrieved_ids: $json.retrieved_ids, grounding: true }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "verified-",
+      "name": "Verified?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        -300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "reply-with-sources",
+      "name": "Reply with sources",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        -400
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "workflow",
+              "name": "workflow",
+              "type": "string",
+              "value": "={{ $('Question').item.json.workflow }}"
+            },
+            {
+              "id": "execution_id",
+              "name": "execution_id",
+              "type": "string",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "id": "user_id",
+              "name": "user_id",
+              "type": "string",
+              "value": "={{ $('Question').item.json.user_id }}"
+            },
+            {
+              "id": "question",
+              "name": "question",
+              "type": "string",
+              "value": "={{ $('Question').item.json.question }}"
+            },
+            {
+              "id": "latency_ms",
+              "name": "latency_ms",
+              "type": "number",
+              "value": "={{ Date.now() - $('Question').item.json.started_at }}"
+            },
+            {
+              "id": "outcome",
+              "name": "outcome",
+              "type": "string",
+              "value": "answered"
+            },
+            {
+              "id": "reason",
+              "name": "reason",
+              "type": "string",
+              "value": "={{ $('Answer').item.json.reason }}"
+            },
+            {
+              "id": "retrieved_ids",
+              "name": "retrieved_ids",
+              "type": "array",
+              "value": "={{ $('Answer').item.json.retrieved_ids }}"
+            },
+            {
+              "id": "cited_ids",
+              "name": "cited_ids",
+              "type": "array",
+              "value": "={{ $('Answer').item.json.citations.map(c => c.chunk_id) }}"
+            },
+            {
+              "id": "max_level",
+              "name": "max_level",
+              "type": "number",
+              "value": "={{ $('Answer').item.json.max_level ?? 0 }}"
+            },
+            {
+              "id": "model",
+              "name": "model",
+              "type": "string",
+              "value": "={{ $('Answer').item.json.model }}"
+            },
+            {
+              "id": "input_tokens",
+              "name": "input_tokens",
+              "type": "number",
+              "value": "={{ $('Answer').item.json.usage.input_tokens + $json.usage.input_tokens }}"
+            },
+            {
+              "id": "output_tokens",
+              "name": "output_tokens",
+              "type": "number",
+              "value": "={{ $('Answer').item.json.usage.output_tokens + $json.usage.output_tokens }}"
+            },
+            {
+              "id": "cost_usd",
+              "name": "cost_usd",
+              "type": "number",
+              "value": "={{ $('Answer').item.json.usage.cost_usd + $json.usage.cost_usd }}"
+            },
+            {
+              "id": "reply",
+              "name": "reply",
+              "type": "string",
+              "value": "={{ $('Answer').item.json.answer + '\\n\\n**Sources**\\n' + $('Answer').item.json.citations.map(c => `- [${c.n}] ${c.section_path}${c.page_start ? ', p. ' + c.page_start : ''}`).join('\\n') }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "withhold",
+      "name": "Withhold",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        -220
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "workflow",
+              "name": "workflow",
+              "type": "string",
+              "value": "={{ $('Question').item.json.workflow }}"
+            },
+            {
+              "id": "execution_id",
+              "name": "execution_id",
+              "type": "string",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "id": "user_id",
+              "name": "user_id",
+              "type": "string",
+              "value": "={{ $('Question').item.json.user_id }}"
+            },
+            {
+              "id": "question",
+              "name": "question",
+              "type": "string",
+              "value": "={{ $('Question').item.json.question }}"
+            },
+            {
+              "id": "latency_ms",
+              "name": "latency_ms",
+              "type": "number",
+              "value": "={{ Date.now() - $('Question').item.json.started_at }}"
+            },
+            {
+              "id": "outcome",
+              "name": "outcome",
+              "type": "string",
+              "value": "withheld"
+            },
+            {
+              "id": "reason",
+              "name": "reason",
+              "type": "string",
+              "value": "={{ $json.problems.join('; ') }}"
+            },
+            {
+              "id": "retrieved_ids",
+              "name": "retrieved_ids",
+              "type": "array",
+              "value": "={{ $('Answer').item.json.retrieved_ids }}"
+            },
+            {
+              "id": "cited_ids",
+              "name": "cited_ids",
+              "type": "array",
+              "value": "={{ $('Answer').item.json.citations.map(c => c.chunk_id) }}"
+            },
+            {
+              "id": "max_level",
+              "name": "max_level",
+              "type": "number",
+              "value": "={{ 0 }}"
+            },
+            {
+              "id": "model",
+              "name": "model",
+              "type": "string",
+              "value": "={{ $('Answer').item.json.model }}"
+            },
+            {
+              "id": "input_tokens",
+              "name": "input_tokens",
+              "type": "number",
+              "value": "={{ $('Answer').item.json.usage.input_tokens + $json.usage.input_tokens }}"
+            },
+            {
+              "id": "output_tokens",
+              "name": "output_tokens",
+              "type": "number",
+              "value": "={{ $('Answer').item.json.usage.output_tokens + $json.usage.output_tokens }}"
+            },
+            {
+              "id": "cost_usd",
+              "name": "cost_usd",
+              "type": "number",
+              "value": "={{ $('Answer').item.json.usage.cost_usd + $json.usage.cost_usd }}"
+            },
+            {
+              "id": "reply",
+              "name": "reply",
+              "type": "string",
+              "value": "={{ `I don't have information on that. Please contact ${($('Question').item.json.user_id === 'u-public' ? 'the planning counter at (555) 014-2200 or planning@andilaybay.example' : 'the planner on duty at (555) 014-2210')}.` }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "reply-without-answer",
+      "name": "Reply without answer",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1100,
+        -40
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "workflow",
+              "name": "workflow",
+              "type": "string",
+              "value": "={{ $('Question').item.json.workflow }}"
+            },
+            {
+              "id": "execution_id",
+              "name": "execution_id",
+              "type": "string",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "id": "user_id",
+              "name": "user_id",
+              "type": "string",
+              "value": "={{ $('Question').item.json.user_id }}"
+            },
+            {
+              "id": "question",
+              "name": "question",
+              "type": "string",
+              "value": "={{ $('Question').item.json.question }}"
+            },
+            {
+              "id": "latency_ms",
+              "name": "latency_ms",
+              "type": "number",
+              "value": "={{ Date.now() - $('Question').item.json.started_at }}"
+            },
+            {
+              "id": "outcome",
+              "name": "outcome",
+              "type": "string",
+              "value": "={{ $('Answer').item.json.outcome }}"
+            },
+            {
+              "id": "reason",
+              "name": "reason",
+              "type": "string",
+              "value": "={{ $('Answer').item.json.reason }}"
+            },
+            {
+              "id": "retrieved_ids",
+              "name": "retrieved_ids",
+              "type": "array",
+              "value": "={{ $('Answer').item.json.retrieved_ids }}"
+            },
+            {
+              "id": "cited_ids",
+              "name": "cited_ids",
+              "type": "array",
+              "value": "={{ $('Answer').item.json.citations.map(c => c.chunk_id) }}"
+            },
+            {
+              "id": "max_level",
+              "name": "max_level",
+              "type": "number",
+              "value": "={{ $('Answer').item.json.max_level ?? 0 }}"
+            },
+            {
+              "id": "model",
+              "name": "model",
+              "type": "string",
+              "value": "={{ $('Answer').item.json.model }}"
+            },
+            {
+              "id": "input_tokens",
+              "name": "input_tokens",
+              "type": "number",
+              "value": "={{ $('Answer').item.json.usage.input_tokens }}"
+            },
+            {
+              "id": "output_tokens",
+              "name": "output_tokens",
+              "type": "number",
+              "value": "={{ $('Answer').item.json.usage.output_tokens }}"
+            },
+            {
+              "id": "cost_usd",
+              "name": "cost_usd",
+              "type": "number",
+              "value": "={{ $('Answer').item.json.usage.cost_usd }}"
+            },
+            {
+              "id": "reply",
+              "name": "reply",
+              "type": "string",
+              "value": "={{ $('Answer').item.json.answer }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "describe-failure",
+      "name": "Describe failure",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        160
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "workflow",
+              "name": "workflow",
+              "type": "string",
+              "value": "={{ $('Question').item.json.workflow }}"
+            },
+            {
+              "id": "node",
+              "name": "node",
+              "type": "string",
+              "value": "kb-service call"
+            },
+            {
+              "id": "message",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $json.error?.message ?? 'kb-service failed' }}"
+            },
+            {
+              "id": "execution_id",
+              "name": "execution_id",
+              "type": "string",
+              "value": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "alert",
+      "name": "Alert",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1100,
+        160
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "onError000000001",
+          "cachedResultName": "sub: on_error"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "apologize",
+      "name": "Apologize",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1320,
+        160
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "workflow",
+              "name": "workflow",
+              "type": "string",
+              "value": "={{ $('Question').item.json.workflow }}"
+            },
+            {
+              "id": "execution_id",
+              "name": "execution_id",
+              "type": "string",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "id": "user_id",
+              "name": "user_id",
+              "type": "string",
+              "value": "={{ $('Question').item.json.user_id }}"
+            },
+            {
+              "id": "question",
+              "name": "question",
+              "type": "string",
+              "value": "={{ $('Question').item.json.question }}"
+            },
+            {
+              "id": "latency_ms",
+              "name": "latency_ms",
+              "type": "number",
+              "value": "={{ Date.now() - $('Question').item.json.started_at }}"
+            },
+            {
+              "id": "outcome",
+              "name": "outcome",
+              "type": "string",
+              "value": "error"
+            },
+            {
+              "id": "reason",
+              "name": "reason",
+              "type": "string",
+              "value": "={{ $('Describe failure').item.json.message }}"
+            },
+            {
+              "id": "reply",
+              "name": "reply",
+              "type": "string",
+              "value": "={{ `Sorry, I can't answer right now. Please try again later, or contact ${($('Question').item.json.user_id === 'u-public' ? 'the planning counter at (555) 014-2200 or planning@andilaybay.example' : 'the planner on duty at (555) 014-2210')}.` }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "log-run",
+      "name": "Log run",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1540,
+        -100
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "logRun0000000001",
+          "cachedResultName": "sub: log_run"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "result",
+      "name": "Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "// log_run returned only the run_id. Fetch the reply from whichever branch ran.\nfor (const name of ['Reply with sources', 'Withhold', 'Reply without answer', 'Apologize']) {\n  if ($(name).isExecuted) {\n    const r = $(name).first().json;\n    return [{ json: { reply: r.reply, outcome: r.outcome, max_level: r.max_level ?? 0, run_id: $input.first().json.run_id } }];\n  }\n}"
+      }
+    }
+  ],
+  "connections": {
+    "Question": {
+      "main": [
+        [
+          {
+            "node": "Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer": {
+      "main": [
+        [
+          {
+            "node": "Answered?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answered?": {
+      "main": [
+        [
+          {
+            "node": "Verify",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply without answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify": {
+      "main": [
+        [
+          {
+            "node": "Verified?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Describe failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verified?": {
+      "main": [
+        [
+          {
+            "node": "Reply with sources",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Withhold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply with sources": {
+      "main": [
+        [
+          {
+            "node": "Log run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Withhold": {
+      "main": [
+        [
+          {
+            "node": "Log run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply without answer": {
+      "main": [
+        [
+          {
+            "node": "Log run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe failure": {
+      "main": [
+        [
+          {
+            "node": "Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert": {
+      "main": [
+        [
+          {
+            "node": "Apologize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apologize": {
+      "main": [
+        [
+          {
+            "node": "Log run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log run": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "onError000000001"
+  },
+  "active": false
+}

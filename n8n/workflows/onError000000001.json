@@ -1,0 +1,195 @@
+{
+  "id": "onError000000001",
+  "name": "sub: on_error",
+  "nodes": [
+    {
+      "id": "about",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -260
+      ],
+      "parameters": {
+        "content": "## on_error\nOne place for every failure, reached two ways:\n- **Error Trigger**: n8n calls it when a workflow crashes\n- **Called directly**: when a workflow handles a failure itself but we still want to know\n\nSaved first, then posted to #kb-alerts. If Slack is down or not set up, the saved row remains.",
+        "width": 480,
+        "height": 220
+      }
+    },
+    {
+      "id": "workflow-crashed",
+      "name": "Workflow crashed",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "called-directly",
+      "name": "Called directly",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "describe-crash",
+      "name": "Describe crash",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "workflow",
+              "name": "workflow",
+              "type": "string",
+              "value": "={{ $json.workflow?.name ?? 'unknown' }}"
+            },
+            {
+              "id": "node",
+              "name": "node",
+              "type": "string",
+              "value": "={{ $json.execution?.lastNodeExecuted ?? '' }}"
+            },
+            {
+              "id": "message",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $json.execution?.error?.message ?? $json.trigger?.error?.message ?? 'unknown error' }}"
+            },
+            {
+              "id": "execution_id",
+              "name": "execution_id",
+              "type": "string",
+              "value": "={{ $json.execution?.id ?? '' }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "save-error",
+      "name": "Save error",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        480,
+        100
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO workflow_errors (workflow, node, message, execution_id)\nVALUES ($1, $2, $3, $4)\nRETURNING error_id",
+        "options": {
+          "queryReplacement": "={{ [$json.workflow, $json.node, $json.message, $json.execution_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "andilayPostgres1",
+          "name": "Andilay Postgres (n8n_app)"
+        }
+      }
+    },
+    {
+      "id": "alert-in-slack",
+      "name": "Alert in Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        720,
+        100
+      ],
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "#kb-alerts"
+        },
+        "messageType": "text",
+        "text": "={{ (() => { const e = $('Describe crash').isExecuted ? $('Describe crash').first().json : $('Called directly').first().json; return `:rotating_light: *${e.workflow}* failed at _${e.node || 'unknown step'}_\\n> ${e.message}\\nExecution ${e.execution_id || '?'}, error #${$json.error_id}`; })() }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": true,
+          "unfurl_links": false,
+          "unfurl_media": false
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "andilaySlack0001",
+          "name": "Ask Planning (Slack bot)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Workflow crashed": {
+      "main": [
+        [
+          {
+            "node": "Describe crash",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe crash": {
+      "main": [
+        [
+          {
+            "node": "Save error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Called directly": {
+      "main": [
+        [
+          {
+            "node": "Save error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save error": {
+      "main": [
+        [
+          {
+            "node": "Alert in Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

@@ -1,0 +1,24 @@
+# Paste into https://api.slack.com/apps > Create New App > From a manifest.
+# Event subscriptions are added afterwards, once the tunnel URL exists.
+display_information:
+  name: Ask Planning
+  description: Answers from Andilay Bay planning documents, with sources
+features:
+  app_home:
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: Ask Planning
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read   # hear @Ask Planning in channels
+      - im:history          # hear direct messages
+      - im:write            # open a direct message for non-public answers
+      - reactions:read      # hear thumbs up / down
+      - chat:write          # reply
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

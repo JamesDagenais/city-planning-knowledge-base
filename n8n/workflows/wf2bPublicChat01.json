@@ -1,0 +1,179 @@
+{
+  "id": "wf2bPublicChat01",
+  "name": "WF2b: Ask Planning (public chat)",
+  "nodes": [
+    {
+      "id": "about",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -240
+      ],
+      "parameters": {
+        "content": "## WF2b: public chat\n`user_id` is fixed to `u-public` (clearance 0) in **Public visitor**. Nothing the visitor types can change it.\n\nEverything after that is `ask_kb`, the same pipeline Slack uses.",
+        "width": 560,
+        "height": 180
+      }
+    },
+    {
+      "id": "chat",
+      "name": "Chat",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "authentication": "none",
+        "initialMessages": "Hello! Ask me about zoning, permits, hearings or city RFPs in Andilay Bay.",
+        "options": {
+          "responseMode": "lastNode",
+          "title": "Ask Planning",
+          "subtitle": "City of Andilay Bay, Planning & Community Development",
+          "inputPlaceholder": "e.g. How big can a backyard ADU be in R-1?"
+        }
+      },
+      "webhookId": "b7c1f0de-5a51-4c0e-9d5e-2b0a9c7e2b01"
+    },
+    {
+      "id": "public-visitor",
+      "name": "Public visitor",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "workflow",
+              "name": "workflow",
+              "type": "string",
+              "value": "wf2b_public_chat"
+            },
+            {
+              "id": "user_id",
+              "name": "user_id",
+              "type": "string",
+              "value": "u-public"
+            },
+            {
+              "id": "question",
+              "name": "question",
+              "type": "string",
+              "value": "={{ String($json.chatInput ?? '').replaceAll(String.fromCharCode(0), '').trim().slice(0, 2000) }}"
+            },
+            {
+              "id": "started_at",
+              "name": "started_at",
+              "type": "number",
+              "value": "={{ Date.now() }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ask",
+      "name": "Ask",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "askKb00000000001",
+          "cachedResultName": "sub: ask_kb"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "send-reply",
+      "name": "Send reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "output",
+              "name": "output",
+              "type": "string",
+              "value": "={{ $json.reply }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Chat": {
+      "main": [
+        [
+          {
+            "node": "Public visitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Public visitor": {
+      "main": [
+        [
+          {
+            "node": "Ask",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask": {
+      "main": [
+        [
+          {
+            "node": "Send reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "onError000000001"
+  },
+  "active": false
+}

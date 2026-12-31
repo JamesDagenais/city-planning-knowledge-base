@@ -16,6 +16,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
       APP_DB_PASSWORD: ${APP_DB_PASSWORD}   # read by db/init/004_app_password.sh
+      N8N_DB_PASSWORD: ${N8N_DB_PASSWORD}   # read by db/init/006_n8n_password.sh
     volumes:
       # Named volume: the actual data. Survives `down`; deleted by `down -v`.
       - pgdata:/var/lib/postgresql/data
@@ -72,6 +73,20 @@ services:
       - metabase_data:/metabase-data
     ports:
       - "127.0.0.1:3001:3000"   # host 3001, since something on your machine already uses 3000
+
+  # --- Slack only. Not started by a plain `up`: docker compose --profile slack up -d
+  slack-gate:
+    image: caddy:2.11.9-alpine
+    profiles: [slack]
+    volumes:
+      - ./slack/Caddyfile:/etc/caddy/Caddyfile:ro,Z
+
+  tunnel:
+    # Gives slack-gate a public https URL (new one on every start). It never sees n8n directly.
+    image: cloudflare/cloudflared:2026.12.2
+    profiles: [slack]
+    command: tunnel --no-autoupdate --url http://slack-gate:8080
+    depends_on: [slack-gate]
 
 volumes:
   pgdata:

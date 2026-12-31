@@ -41,7 +41,7 @@
 - [ ] Sub-workflows are built: resolve_user, log_run, request_approval, on_error
 - [ ] WF1 intake works: an upload gets a Slack approval and is then indexed
 - [ ] WF2a works: Slack staff Q&A through a cloudflared tunnel (with the Slack signing secret), and 👍/👎 lands in `feedback`
-- [ ] WF2b works: public chat with clearance hard-coded to 0
+- [x] WF2b works: public chat with clearance hard-coded to 0
 - [ ] Stopping kb-service mid-run makes the error workflow send an alert
 - [ ] Workflows are exported to `n8n/`, with all keys removed
 - [ ] Explain note: phase-5
@@ -82,3 +82,4 @@ Never cut the permission-leak tests, the eval baseline, the red-team suite or th
 - Dec 6: Phase 1 done. Data tests created and tested. Phase 2 done, data ingested, ingestion checks pass.
 - Dec 7: Phase 3 retrieval built and measured: hit@5 100% vector-only, 97.8% hybrid, 0 leaks
 - Dec 31: Phase 4 done on Opus 5.6: /answer and /verify work, 20 golden answers read. Q045 answer key corrected (public hearing advice is a valid answer), then passed
+- Dec 31 (cont.): Phase 5 started. Public chat (WF2b) live and tested; shared ask_kb, log_run, on_error, resolve_user built. Slack Q&A (WF2a) built, tested only with simulated events. Next: finish Slack app setup from step 2 (tokens in .env, `./n8n/import.sh`, `docker compose --profile slack up -d`, tunnel URL into Event Subscriptions, `slack_id` for a persona), then test in Slack

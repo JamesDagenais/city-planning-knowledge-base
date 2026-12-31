@@ -12,7 +12,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from llm import Usage, ask_cited, ask_structured
+from llm import MODEL, Usage, ask_cited, ask_structured
 from verify import check_citations
 
 DISCLAIMER = "This is general information, not an official zoning determination."
@@ -119,7 +119,7 @@ def answer_question(question: str, chunks: list[dict], audience: str) -> dict:
     """audience: "public" or "staff"; only picks which contact to suggest."""
     usage = Usage()
     result = {"outcome": "abstained", "citations": [], "retrieved_ids": [c["chunk_id"] for c in chunks],
-              "max_level": None, "reason": None, "usage": usage}
+              "max_level": None, "reason": None, "model": MODEL, "usage": usage}
 
     # The wording is identical whether the answer doesn't exist or this user may not see it.
     # "Access denied" would confirm that a hidden document exists.

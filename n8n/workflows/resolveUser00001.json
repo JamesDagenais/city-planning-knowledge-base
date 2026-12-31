@@ -1,0 +1,75 @@
+{
+  "id": "resolveUser00001",
+  "name": "sub: resolve_user",
+  "nodes": [
+    {
+      "id": "about",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -220
+      ],
+      "parameters": {
+        "content": "## resolve_user\nTurns a Slack id into one of our users. Always returns one row: `found` is false for a stranger, and the caller must stop there. Unknown people get nothing, not public access.",
+        "width": 480,
+        "height": 160
+      }
+    },
+    {
+      "id": "slack-id",
+      "name": "Slack id",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "look-up",
+      "name": "Look up",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT u.user_id IS NOT NULL AS found, u.user_id, u.name\nFROM (SELECT 1) AS one\nLEFT JOIN users u ON u.slack_id = $1",
+        "options": {
+          "queryReplacement": "={{ [$json.slack_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "andilayPostgres1",
+          "name": "Andilay Postgres (n8n_app)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Slack id": {
+      "main": [
+        [
+          {
+            "node": "Look up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "onError000000001"
+  },
+  "active": false
+}

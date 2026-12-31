@@ -1,0 +1,22 @@
+# The only thing the tunnel can reach. Slack needs a public URL, but exposing n8n itself would
+# put its editor and login page on the internet. This forwards one path and refuses the rest.
+# n8n then checks Slack's signature on every request that gets through.
+{
+	admin off
+	auto_https off
+}
+:8080 {
+	@slack {
+		method POST
+		path /webhook/4d1f7a52-90c3-4b8e-a6d7-51e0c2f39a02/webhook
+	}
+	handle @slack {
+		request_body {
+			max_size 1MB
+		}
+		reverse_proxy n8n:5678
+	}
+	handle {
+		respond 404
+	}
+}

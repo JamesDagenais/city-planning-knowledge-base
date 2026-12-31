@@ -1,0 +1,836 @@
+{
+  "id": "wf2aStaffSlack01",
+  "name": "WF2a: Ask Planning (staff, Slack)",
+  "nodes": [
+    {
+      "id": "about",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -460
+      ],
+      "parameters": {
+        "content": "## WF2a: staff Q&A in Slack\nMention the bot in a channel or send it a direct message. Slack signs every request and the trigger rejects unsigned ones.\n\n**Audience rule:** a channel only ever gets answers built from Public documents. Anything higher goes to the asker as a direct message, because everyone in a channel can read it, whatever their clearance.\n\nThumbs up/down on an answer lands in `feedback`.",
+        "width": 640,
+        "height": 240
+      }
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "trigger": [
+          "app_mention",
+          "message",
+          "reaction_added"
+        ],
+        "watchWorkspace": true,
+        "options": {}
+      },
+      "webhookId": "4d1f7a52-90c3-4b8e-a6d7-51e0c2f39a02",
+      "credentials": {
+        "slackApi": {
+          "id": "andilaySlack0001",
+          "name": "Ask Planning (Slack bot)"
+        }
+      }
+    },
+    {
+      "id": "reaction-",
+      "name": "Reaction?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.type === 'reaction_added' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "thumbs-",
+      "name": "Thumbs?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        420,
+        -160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ /^[+-]1(::|$)/.test($json.reaction) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "save-feedback",
+      "name": "Save feedback",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        640,
+        -160
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "-- Joins do the checking: only a known user reacting to one of our answers adds a row.\nINSERT INTO feedback (run_id, user_id, rating)\nSELECT r.run_id, u.user_id, $4::int\nFROM slack_replies r JOIN users u ON u.slack_id = $3\nWHERE r.channel = $1 AND r.ts = $2\nON CONFLICT DO NOTHING",
+        "options": {
+          "queryReplacement": "={{ [$json.item.channel, $json.item.ts, $json.user, $json.reaction.startsWith('+') ? 1 : -1] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "andilayPostgres1",
+          "name": "Andilay Postgres (n8n_app)"
+        }
+      }
+    },
+    {
+      "id": "human-question-",
+      "name": "Human question?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        420,
+        120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ !$json.bot_id && !$json.subtype && !!$json.user && ($json.type === 'app_mention' || $json.channel_type === 'im') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "first-time-seen-",
+      "name": "First time seen?",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        640,
+        120
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH added AS (\n  INSERT INTO slack_events (channel, ts) VALUES ($1, $2)\n  ON CONFLICT DO NOTHING RETURNING 1\n)\nSELECT count(*) = 1 AS is_new FROM added",
+        "options": {
+          "queryReplacement": "={{ [$json.channel, $json.ts] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "andilayPostgres1",
+          "name": "Andilay Postgres (n8n_app)"
+        }
+      }
+    },
+    {
+      "id": "new-",
+      "name": "New?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        860,
+        120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.is_new }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "slack-id",
+      "name": "Slack id",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1080,
+        120
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "slack_id",
+              "name": "slack_id",
+              "type": "string",
+              "value": "={{ $('Slack').item.json.user }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "who-is-it-",
+      "name": "Who is it?",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        120
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "resolveUser00001",
+          "cachedResultName": "sub: resolve_user"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "known-",
+      "name": "Known?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.found }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "turn-away",
+      "name": "Turn away",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1740,
+        280
+      ],
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Slack').item.json.channel }}"
+        },
+        "messageType": "text",
+        "text": "I can't match your Slack account to a staff member, so I can't answer here. Please ask the department to add you.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": true,
+          "unfurl_links": false,
+          "unfurl_media": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $('Slack').item.json.thread_ts ?? $('Slack').item.json.ts }}",
+              "reply_broadcast": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "andilaySlack0001",
+          "name": "Ask Planning (Slack bot)"
+        }
+      }
+    },
+    {
+      "id": "staff-question",
+      "name": "Staff question",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1740,
+        60
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "workflow",
+              "name": "workflow",
+              "type": "string",
+              "value": "wf2a_staff_slack"
+            },
+            {
+              "id": "user_id",
+              "name": "user_id",
+              "type": "string",
+              "value": "={{ $json.user_id }}"
+            },
+            {
+              "id": "question",
+              "name": "question",
+              "type": "string",
+              "value": "={{ String($('Slack').item.json.text ?? '').replace(/<@[A-Z0-9]+(\\|[^>]*)?>/g, ' ').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&').replaceAll(String.fromCharCode(0), '').trim().slice(0, 2000) || 'What can you help me with?' }}"
+            },
+            {
+              "id": "started_at",
+              "name": "started_at",
+              "type": "number",
+              "value": "={{ Date.now() }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ask",
+      "name": "Ask",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1960,
+        60
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "askKb00000000001",
+          "cachedResultName": "sub: ask_kb"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "ok-for-the-channel-",
+      "name": "OK for the channel?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2180,
+        60
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $('Slack').item.json.channel_type !== 'im' && $json.max_level === 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "reply-in-thread",
+      "name": "Reply in thread",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        2400,
+        -40
+      ],
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Slack').item.json.channel }}"
+        },
+        "messageType": "text",
+        "text": "={{ $('Ask').item.json.reply.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\\*\\*(.+?)\\*\\*/g, '*$1*') + '\\n\\n_React :+1: or :-1: to rate this answer._' }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": true,
+          "unfurl_links": false,
+          "unfurl_media": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $('Slack').item.json.thread_ts ?? $('Slack').item.json.ts }}",
+              "reply_broadcast": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "andilaySlack0001",
+          "name": "Ask Planning (Slack bot)"
+        }
+      }
+    },
+    {
+      "id": "reply-in-dm",
+      "name": "Reply in DM",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        2400,
+        160
+      ],
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Slack').item.json.user }}"
+        },
+        "messageType": "text",
+        "text": "={{ $('Ask').item.json.reply.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\\*\\*(.+?)\\*\\*/g, '*$1*') + '\\n\\n_React :+1: or :-1: to rate this answer._' }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": true,
+          "unfurl_links": false,
+          "unfurl_media": false
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "andilaySlack0001",
+          "name": "Ask Planning (Slack bot)"
+        }
+      }
+    },
+    {
+      "id": "remember-reply",
+      "name": "Remember reply",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        2640,
+        60
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO slack_replies (channel, ts, run_id) VALUES ($1, $2, $3)",
+        "options": {
+          "queryReplacement": "={{ [$json.channel, $json.message?.ts ?? $json.ts ?? $json.message_timestamp, $('Ask').item.json.run_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "andilayPostgres1",
+          "name": "Andilay Postgres (n8n_app)"
+        }
+      }
+    },
+    {
+      "id": "asked-in-a-channel-sent-to-dm-",
+      "name": "Asked in a channel, sent to DM?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        260
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $('Slack').item.json.channel_type !== 'im' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "point-to-dm",
+      "name": "Point to DM",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        2880,
+        240
+      ],
+      "parameters": {
+        "authentication": "accessToken",
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Slack').item.json.channel }}"
+        },
+        "messageType": "text",
+        "text": "I've replied to you directly.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "mrkdwn": true,
+          "unfurl_links": false,
+          "unfurl_media": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $('Slack').item.json.thread_ts ?? $('Slack').item.json.ts }}",
+              "reply_broadcast": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "andilaySlack0001",
+          "name": "Ask Planning (Slack bot)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Slack": {
+      "main": [
+        [
+          {
+            "node": "Reaction?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reaction?": {
+      "main": [
+        [
+          {
+            "node": "Thumbs?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Human question?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Thumbs?": {
+      "main": [
+        [
+          {
+            "node": "Save feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human question?": {
+      "main": [
+        [
+          {
+            "node": "First time seen?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "First time seen?": {
+      "main": [
+        [
+          {
+            "node": "New?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New?": {
+      "main": [
+        [
+          {
+            "node": "Slack id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack id": {
+      "main": [
+        [
+          {
+            "node": "Who is it?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Who is it?": {
+      "main": [
+        [
+          {
+            "node": "Known?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Known?": {
+      "main": [
+        [
+          {
+            "node": "Staff question",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Turn away",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Staff question": {
+      "main": [
+        [
+          {
+            "node": "Ask",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask": {
+      "main": [
+        [
+          {
+            "node": "OK for the channel?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OK for the channel?": {
+      "main": [
+        [
+          {
+            "node": "Reply in thread",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply in DM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply in thread": {
+      "main": [
+        [
+          {
+            "node": "Remember reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply in DM": {
+      "main": [
+        [
+          {
+            "node": "Remember reply",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Asked in a channel, sent to DM?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asked in a channel, sent to DM?": {
+      "main": [
+        [
+          {
+            "node": "Point to DM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "onError000000001"
+  },
+  "active": false
+}

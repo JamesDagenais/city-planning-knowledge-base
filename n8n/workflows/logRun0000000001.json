@@ -1,0 +1,75 @@
+{
+  "id": "logRun0000000001",
+  "name": "sub: log_run",
+  "nodes": [
+    {
+      "id": "about",
+      "name": "About",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -240
+      ],
+      "parameters": {
+        "content": "## log_run\nSaves one row in `runs` and returns its `run_id`. Every workflow that answers a question calls this, so the dashboard has one place to look.\n\nThe record travels as a single JSON parameter, never pasted into the SQL text, so a question containing quotes or SQL can't break or alter the query.",
+        "width": 520,
+        "height": 200
+      }
+    },
+    {
+      "id": "run-record",
+      "name": "Run record",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "insert-run",
+      "name": "Insert run",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO runs (workflow, execution_id, user_id, question, outcome, reason, retrieved_ids, cited_ids, max_level, model, input_tokens, output_tokens, cost_usd, latency_ms)\nSELECT workflow, execution_id, user_id, question, outcome, reason, COALESCE(retrieved_ids, '{}'), COALESCE(cited_ids, '{}'), max_level, model, COALESCE(input_tokens, 0), COALESCE(output_tokens, 0), COALESCE(cost_usd, 0), latency_ms\nFROM jsonb_populate_record(NULL::runs, $1::jsonb)\nRETURNING run_id",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "andilayPostgres1",
+          "name": "Andilay Postgres (n8n_app)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run record": {
+      "main": [
+        [
+          {
+            "node": "Insert run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "onError000000001"
+  },
+  "active": false
+}
