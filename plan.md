@@ -374,7 +374,7 @@ Rough pacing: ~5–7 weeks part-time. Phases 0–7 + the WF3 MVP are the portfol
   - `/answer`: sources go in as search results with citations enabled. Citations are mapped to doc / section / page / link, and the disclaimer is added.
   - a sufficiency gate that abstains with a contact suggestion
   - `/verify`: code checks citations ⊆ retrieved, plus an optional cheap groundedness check
-  - model setup: everything starts on Claude Opus 5.5 (`claude-opus-5-5`), with low effort for the classify/grade steps
+  - model setup: everything starts on Claude Opus 5.6 (`claude-opus-5-6`), with low effort for the classify/grade steps
 - **Check:** run 20 golden questions and read every answer. The unanswerable ones abstain, and every citation opens the right section.
 - **Explain:** "How do you stop hallucinations?" Retrieval quality, a grounded prompt, citations, verification, abstention and evals. You can't get the rate to zero, so humans gate the high-stakes actions.
 
@@ -396,7 +396,7 @@ Rough pacing: ~5–7 weeks part-time. Phases 0–7 + the WF3 MVP are the portfol
   - chunk size 400 vs 800
   - vector vs hybrid
   - with vs without breadcrumb/contextual headers (see Anthropic's "Contextual Retrieval" write-up)
-  - Opus 5.5 at low effort vs Haiku 5.5 (`claude-haiku-5-5`) for classify/grade. Keep the cheaper one only if scores hold.
+  - Opus 5.6 at low effort vs Haiku 5.5 (`claude-haiku-5-5`) for classify/grade. Keep the cheaper one only if scores hold.
 - **Check:** a baseline plus ≥2 documented before/after experiments.
 - **Explain:** "How do you know it works?" and "What did you improve, and by how much?"
 
@@ -515,7 +515,7 @@ Starting targets; adjust them after the baseline.
 | Service | Python, FastAPI, Pydantic, `uv`, pytest | — |
 | Parsing | Docling, plus PyMuPDF (hidden-text scan) | pymupdf4llm |
 | Database / vectors | Postgres + pgvector + full-text + RLS | Qdrant |
-| LLM | Claude Opus 5.5 (`claude-opus-5-5`, $4/$20 per MTok), with low effort on simple steps | Haiku 5.5 (`claude-haiku-5-5`, $0.10/$0.50) if evals hold |
+| LLM | Claude Opus 5.6 (`claude-opus-5-6`, $4/$20 per MTok), with low effort on simple steps | Haiku 5.5 (`claude-haiku-5-5`, $0.10/$0.50) if evals hold |
 | Embeddings | An API model (Voyage AI or OpenAI `text-embedding-3-small`) behind an interface | Local open model (data-residency story) |
 | PII | Microsoft Presidio | — |
 | Approvals & forms | n8n send-and-wait (Slack/Gmail), n8n Forms | Teams (more common in government; n8n has a node) |

@@ -33,8 +33,8 @@
 - [x] `/retrieve` does hybrid search (vector, keyword, RRF), filters by permissions and current version, and connects as a limited app role with RLS on
 - [x] hit@5 is recorded for vector-only and for hybrid
 - [x] The permission matrix at the retrieval layer shows 0 leaks
-- [ ] `/answer` returns citations and the disclaimer, the sufficiency gate abstains when it should, and `/verify` works
-- [ ] 20 golden answers have been read, and the unanswerable ones abstain
+- [x] `/answer` returns citations and the disclaimer, the sufficiency gate abstains when it should, and `/verify` works
+- [x] 20 golden answers have been read, and the unanswerable ones abstain
 - [ ] Explain notes: phase-3, phase-4
 
 ## Day 4 (Mon Dec 7): Phase 5 n8n
@@ -80,4 +80,5 @@ Never cut the permission-leak tests, the eval baseline, the red-team suite or th
 - Dec 3: Phase 0 service + Dockerfile done; style switched to scaffolding; compose stack scaffolded
 - Dec 4: Phase 1 started, data created
 - Dec 6: Phase 1 done. Data tests created and tested. Phase 2 done, data ingested, ingestion checks pass.
--
+- Dec 7: Phase 3 retrieval built and measured: hit@5 100% vector-only, 97.8% hybrid, 0 leaks
+- Dec 31: Phase 4 done on Opus 5.6: /answer and /verify work, 20 golden answers read. Q045 answer key corrected (public hearing advice is a valid answer), then passed

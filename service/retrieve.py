@@ -86,19 +86,41 @@ def embed_query(question: str) -> Vector:
     return Vector(VoyageEmbedder().embed([question], input_type="query")[0])
 
 
+def act_as(conn, user_id: str) -> tuple[int, list[str]]:
+    """Tell Row-Level Security who is asking. Call inside a transaction."""
+    user = conn.execute("SELECT clearance, groups FROM users WHERE user_id = %s", (user_id,)).fetchone()
+    if user is None:
+        raise UnknownUser(user_id)
+    clearance, groups = user
+    # Transaction-local (third arg true): the next request on this connection starts clean.
+    conn.execute("SELECT set_config('app.clearance', %s, true), set_config('app.groups', %s, true)",
+                 (str(clearance), ",".join(groups)))
+    return clearance, groups
+
+
+def fetch_chunks(conn, chunk_ids: list[str], user_id: str) -> list[dict]:
+    """Load chunks by id, as this user: RLS silently drops any they may not see."""
+    with conn.transaction():
+        act_as(conn, user_id)
+        with conn.cursor(row_factory=dict_row) as cur:
+            cur.execute("SELECT chunk_id, text FROM chunks WHERE chunk_id = ANY (%s)", (chunk_ids,))
+            return cur.fetchall()
+
+
+def audience_for(conn, user_id: str) -> str:
+    row = conn.execute("SELECT clearance FROM users WHERE user_id = %s", (user_id,)).fetchone()
+    if row is None:
+        raise UnknownUser(user_id)
+    return "staff" if row[0] > 0 else "public"
+
+
 def retrieve(conn, question: str, user_id: str, k: int = 8, mode: str = "hybrid",
              include_superseded: bool = False, app_filter: bool = True) -> list[dict]:
     """mode: hybrid | vector | keyword. app_filter=False exists only to prove RLS works on its own."""
     qvec = embed_query(question)   # network call first, outside the transaction
 
     with conn.transaction():
-        user = conn.execute("SELECT clearance, groups FROM users WHERE user_id = %s", (user_id,)).fetchone()
-        if user is None:
-            raise UnknownUser(user_id)
-        clearance, groups = user
-        # Transaction-local (third arg true): the next request on this connection starts clean.
-        conn.execute("SELECT set_config('app.clearance', %s, true), set_config('app.groups', %s, true)",
-                     (str(clearance), ",".join(groups)))
+        clearance, groups = act_as(conn, user_id)
         with conn.cursor(row_factory=dict_row) as cur:
             cur.execute(HYBRID_SQL, {
                 "clearance": clearance, "groups": groups, "app_filter": app_filter,

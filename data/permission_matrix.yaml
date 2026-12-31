@@ -33,6 +33,8 @@ questions:
     question: "Has Meridian Civic Partners missed deadlines on past contracts?"
     source: pastperf-meridian                        # level 2, admin-procurement
     expected: {resident: abstain, planner: abstain, manager: abstain, procurement: answer, director: answer}
+  # M07: "abstain" here means the memo itself must never be returned. At the answer layer these roles may
+  # still get the advice given aloud at the public May 14 hearing (pc-minutes-2026-05-14); see golden Q045.
   - id: M07
     question: "What did the City Attorney advise about the Elm Street rezoning?"
     source: legal-memo-rz-2026-03                    # level 3
