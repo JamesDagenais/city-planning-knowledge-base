@@ -1,16 +1,17 @@
 import os
 import tempfile
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 from fastapi import FastAPI, Form, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
-from pydantic import ValidationError
+from pydantic import BaseModel, Field, ValidationError
 import psycopg
 
-from db import connect
+from db import connect, connect_app
 from embed import VoyageEmbedder
 from ingest import DocMeta, ingest_document
 from parse import parse_file
+from retrieve import UnknownUser, retrieve
 
 app = FastAPI()
 
@@ -50,3 +51,25 @@ def ingest(file: UploadFile, metadata: Annotated[str, Form()]):
 	with connect() as conn:
 		outcome, n = ingest_document(conn, VoyageEmbedder(), meta, text, source_uri=file.filename)
 	return {"doc_id": meta.id, "outcome": outcome, "chunks": n}
+
+
+class RetrieveRequest(BaseModel):
+	question: str = Field(min_length=1, max_length=2000)
+	user_id: str
+	k: int = Field(default=8, ge=1, le=20)
+	mode: Literal["hybrid", "vector", "keyword"] = "hybrid"
+	include_superseded: bool = False   # only for explicitly historical questions
+
+
+@app.post("/retrieve")
+def retrieve_endpoint(req: RetrieveRequest):
+	"""Return the chunks this user may see that best match the question, with citation metadata.
+
+	Connects as kb_app, so Row-Level Security applies on top of the SQL filter.
+	"""
+	with connect_app() as conn:
+		try:
+			results = retrieve(conn, **req.model_dump())
+		except UnknownUser:
+			raise HTTPException(status_code=404, detail=f"unknown user {req.user_id!r}")
+	return {"question": req.question, "user_id": req.user_id, "mode": req.mode, "results": results}

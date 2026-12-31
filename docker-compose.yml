@@ -15,6 +15,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}   # read by db/init/004_app_password.sh
     volumes:
       # Named volume: the actual data. Survives `down`; deleted by `down -v`.
       - pgdata:/var/lib/postgresql/data
@@ -36,6 +37,8 @@ services:
       # Host is "postgres", the service name above. Phase 3 swaps this user for a
       # limited app role, because Row-Level Security doesn't apply to superusers.
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      # Read-only role for answering questions; Row-Level Security applies to it (it doesn't to kb).
+      APP_DATABASE_URL: postgresql://kb_app:${APP_DB_PASSWORD}@postgres:5432/${POSTGRES_DB}
       VOYAGE_API_KEY: ${VOYAGE_API_KEY}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
     volumes:

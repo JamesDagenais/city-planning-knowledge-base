@@ -1,0 +1,1668 @@
+{
+  "hit_at_5": {
+    "vector": 1.0,
+    "keyword": 0.9347826086956522,
+    "hybrid": 0.9782608695652174
+  },
+  "leaks": [],
+  "exposures": [],
+  "matrix_failures": [],
+  "details": [
+    {
+      "id": "Q001",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "staff-report-rz-2026-03",
+        "zoning-17-20-residential",
+        "guide-faq",
+        "staff-report-v-2026-05"
+      ]
+    },
+    {
+      "id": "Q001",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "staff-report-rz-2026-03",
+        "zoning-17-20-residential",
+        "guide-faq",
+        "zoning-17-34-adu",
+        "zoning-17-44-signs"
+      ]
+    },
+    {
+      "id": "Q001",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "guide-faq",
+        "staff-report-rz-2026-03",
+        "zoning-17-28-industrial-os",
+        "pc-minutes-2026-05-14"
+      ]
+    },
+    {
+      "id": "Q002",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "zoning-17-24-commercial",
+        "zoning-17-24-commercial",
+        "guide-downtown-design",
+        "compplan-downtown",
+        "rfp-2026-014"
+      ]
+    },
+    {
+      "id": "Q002",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-24-commercial",
+        "staff-report-spr-2026-11",
+        "zoning-17-24-commercial",
+        "pc-minutes-2026-07-09",
+        "zoning-17-24-commercial"
+      ]
+    },
+    {
+      "id": "Q002",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-24-commercial",
+        "staff-report-spr-2026-11",
+        "guide-downtown-design",
+        "rfp-2026-014",
+        "pc-minutes-2026-07-09"
+      ]
+    },
+    {
+      "id": "Q003",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "staff-report-rz-2026-03",
+        "staff-report-rz-2026-03",
+        "staff-report-v-2026-05",
+        "guide-faq"
+      ]
+    },
+    {
+      "id": "Q003",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "guide-faq",
+        "pc-minutes-2026-05-14",
+        "zoning-17-24-commercial",
+        "staff-report-rz-2026-03"
+      ]
+    },
+    {
+      "id": "Q003",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "guide-faq",
+        "staff-report-rz-2026-03",
+        "app-rz-2026-03-redacted",
+        "staff-report-v-2026-05"
+      ]
+    },
+    {
+      "id": "Q004",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "staff-report-rz-2026-03",
+        "guide-faq",
+        "staff-report-v-2026-05",
+        "zoning-17-28-industrial-os"
+      ]
+    },
+    {
+      "id": "Q004",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "pc-minutes-2026-05-14",
+        "zoning-17-20-residential",
+        "staff-report-rz-2026-03",
+        "zoning-17-04-definitions"
+      ]
+    },
+    {
+      "id": "Q004",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "guide-faq",
+        "app-rz-2026-03-redacted",
+        "zoning-17-20-residential",
+        "pc-minutes-2026-05-14"
+      ]
+    },
+    {
+      "id": "Q005",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "guide-faq",
+        "staff-report-rz-2026-03",
+        "staff-report-v-2026-05",
+        "compplan-land-use"
+      ]
+    },
+    {
+      "id": "Q005",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "zoning-17-04-definitions",
+        "compplan-land-use",
+        "pc-minutes-2026-05-14",
+        "zoning-17-28-industrial-os"
+      ]
+    },
+    {
+      "id": "Q005",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "compplan-land-use",
+        "zoning-17-04-definitions",
+        "guide-faq",
+        "staff-report-rz-2026-03"
+      ]
+    },
+    {
+      "id": "Q006",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "guide-adu-permit",
+        "guide-adu-permit",
+        "guide-adu-permit",
+        "zoning-17-34-adu",
+        "zoning-17-04-definitions"
+      ]
+    },
+    {
+      "id": "Q006",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "zoning-17-04-definitions",
+        "guide-adu-permit",
+        "zoning-17-34-adu",
+        "compplan-land-use"
+      ]
+    },
+    {
+      "id": "Q006",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "guide-adu-permit",
+        "zoning-17-34-adu",
+        "zoning-17-20-residential",
+        "zoning-17-04-definitions",
+        "guide-faq"
+      ]
+    },
+    {
+      "id": "Q007",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "compplan-mobility",
+        "zoning-17-34-adu",
+        "zoning-17-04-definitions",
+        "guide-adu-permit",
+        "zoning-17-40-parking"
+      ]
+    },
+    {
+      "id": "Q007",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-34-adu",
+        "guide-adu-permit",
+        "zoning-17-40-parking",
+        "zoning-17-34-adu",
+        "compplan-mobility"
+      ]
+    },
+    {
+      "id": "Q007",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-34-adu",
+        "guide-adu-permit",
+        "compplan-mobility",
+        "compplan-mobility",
+        "guide-faq"
+      ]
+    },
+    {
+      "id": "Q008",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "zoning-17-34-adu",
+        "guide-adu-permit",
+        "guide-adu-permit",
+        "zoning-17-20-residential",
+        "zoning-17-20-residential"
+      ]
+    },
+    {
+      "id": "Q008",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "zoning-17-04-definitions",
+        "zoning-17-34-adu",
+        "app-v-2026-05-redacted",
+        "guide-adu-permit"
+      ]
+    },
+    {
+      "id": "Q008",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-34-adu",
+        "zoning-17-20-residential",
+        "guide-adu-permit",
+        "zoning-17-04-definitions",
+        "staff-report-v-2026-05"
+      ]
+    },
+    {
+      "id": "Q009",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "staff-report-cup-2026-02",
+        "zoning-17-40-parking",
+        "zoning-17-40-parking",
+        "staff-report-spr-2026-11",
+        "pc-minutes-2026-04-09"
+      ]
+    },
+    {
+      "id": "Q009",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-40-parking",
+        "zoning-17-40-parking",
+        "zoning-17-40-parking",
+        "zoning-17-24-commercial",
+        "zoning-17-34-adu"
+      ]
+    },
+    {
+      "id": "Q009",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-40-parking",
+        "zoning-17-40-parking",
+        "zoning-17-24-commercial",
+        "compplan-mobility",
+        "staff-report-cup-2026-02"
+      ]
+    },
+    {
+      "id": "Q010",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "zoning-17-44-signs",
+        "zoning-17-44-signs",
+        "guide-downtown-design",
+        "zoning-17-44-signs",
+        "guide-sign-permit"
+      ]
+    },
+    {
+      "id": "Q010",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-44-signs",
+        "zoning-17-44-signs",
+        "pc-minutes-2026-06-11",
+        "zoning-17-44-signs",
+        "guide-downtown-design"
+      ]
+    },
+    {
+      "id": "Q010",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-44-signs",
+        "zoning-17-44-signs",
+        "zoning-17-44-signs",
+        "guide-downtown-design",
+        "guide-sign-permit"
+      ]
+    },
+    {
+      "id": "Q011",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "guide-downtown-design",
+        "zoning-17-44-signs",
+        "guide-sign-permit",
+        "zoning-17-44-signs",
+        "pc-minutes-2026-06-11"
+      ]
+    },
+    {
+      "id": "Q011",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-44-signs",
+        "zoning-17-44-signs",
+        "zoning-17-44-signs",
+        "pc-minutes-2026-06-11",
+        "guide-downtown-design"
+      ]
+    },
+    {
+      "id": "Q011",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-44-signs",
+        "guide-downtown-design",
+        "zoning-17-44-signs",
+        "pc-minutes-2026-06-11",
+        "zoning-17-44-signs"
+      ]
+    },
+    {
+      "id": "Q012",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "zoning-17-28-industrial-os",
+        "compplan-land-use",
+        "zoning-17-28-industrial-os",
+        "zoning-17-28-industrial-os",
+        "zoning-17-28-industrial-os"
+      ]
+    },
+    {
+      "id": "Q012",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-04-definitions",
+        "compplan-land-use",
+        "zoning-17-20-residential",
+        "guide-faq",
+        "zoning-17-28-industrial-os"
+      ]
+    },
+    {
+      "id": "Q012",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "compplan-land-use",
+        "zoning-17-28-industrial-os",
+        "guide-faq",
+        "zoning-17-04-definitions",
+        "zoning-17-24-commercial"
+      ]
+    },
+    {
+      "id": "Q013",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "guide-street-trees",
+        "guide-downtown-design",
+        "staff-report-rz-2026-03",
+        "zoning-17-04-definitions",
+        "staff-report-spr-2026-11"
+      ]
+    },
+    {
+      "id": "Q013",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "guide-street-trees",
+        "guide-downtown-design",
+        "staff-report-spr-2026-11",
+        "staff-report-rz-2026-03",
+        "zoning-17-04-definitions"
+      ]
+    },
+    {
+      "id": "Q013",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "guide-street-trees",
+        "guide-downtown-design",
+        "staff-report-rz-2026-03",
+        "staff-report-spr-2026-11",
+        "zoning-17-04-definitions"
+      ]
+    },
+    {
+      "id": "Q014",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "guide-street-trees",
+        "staff-report-rz-2026-03",
+        "guide-downtown-design",
+        "zoning-17-04-definitions",
+        "staff-report-spr-2026-11"
+      ]
+    },
+    {
+      "id": "Q014",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "guide-street-trees",
+        "guide-downtown-design",
+        "staff-report-spr-2026-11",
+        "pc-minutes-2026-07-09",
+        "staff-report-rz-2026-03"
+      ]
+    },
+    {
+      "id": "Q014",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "guide-street-trees",
+        "guide-downtown-design",
+        "staff-report-rz-2026-03",
+        "staff-report-spr-2026-11",
+        "zoning-17-04-definitions"
+      ]
+    },
+    {
+      "id": "Q015",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "guide-cup-variance",
+        "zoning-17-52-cup-variance",
+        "app-v-2026-05-redacted",
+        "staff-report-v-2026-05",
+        "guide-fee-schedule"
+      ]
+    },
+    {
+      "id": "Q015",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "app-v-2026-05-redacted",
+        "zoning-17-52-cup-variance",
+        "app-v-2026-05-redacted",
+        "zoning-17-52-cup-variance",
+        "guide-cup-variance"
+      ]
+    },
+    {
+      "id": "Q015",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "app-v-2026-05-redacted",
+        "zoning-17-52-cup-variance",
+        "guide-cup-variance",
+        "zoning-17-52-cup-variance",
+        "guide-cup-variance"
+      ]
+    },
+    {
+      "id": "Q016",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "zoning-17-34-adu",
+        "guide-fee-schedule",
+        "guide-adu-permit",
+        "app-rz-2026-03-redacted",
+        "guide-adu-permit"
+      ]
+    },
+    {
+      "id": "Q016",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-34-adu",
+        "guide-adu-permit",
+        "compplan-housing",
+        "guide-faq",
+        "zoning-17-34-adu"
+      ]
+    },
+    {
+      "id": "Q016",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-34-adu",
+        "guide-adu-permit",
+        "guide-fee-schedule",
+        "guide-faq",
+        "guide-fee-schedule"
+      ]
+    },
+    {
+      "id": "Q017",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "staff-report-rz-2026-03",
+        "app-rz-2026-03-redacted",
+        "pc-minutes-2026-05-14",
+        "zoning-17-60-rezonings",
+        "pc-minutes-2026-05-14"
+      ]
+    },
+    {
+      "id": "Q017",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-52-cup-variance",
+        "staff-report-rz-2026-03",
+        "app-rz-2026-03-redacted",
+        "guide-fee-schedule",
+        "compplan-land-use"
+      ]
+    },
+    {
+      "id": "Q017",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "app-rz-2026-03-redacted",
+        "staff-report-rz-2026-03",
+        "zoning-17-52-cup-variance",
+        "zoning-17-60-rezonings",
+        "staff-report-rz-2026-03"
+      ]
+    },
+    {
+      "id": "Q018",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "guide-cup-variance",
+        "zoning-17-52-cup-variance",
+        "pc-minutes-2026-06-11",
+        "staff-report-v-2026-05",
+        "app-cup-2026-07-redacted"
+      ]
+    },
+    {
+      "id": "Q018",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-52-cup-variance",
+        "compplan-land-use",
+        "guide-faq",
+        "compplan-housing",
+        "guide-cup-variance"
+      ]
+    },
+    {
+      "id": "Q018",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-52-cup-variance",
+        "guide-cup-variance",
+        "guide-faq",
+        "pc-minutes-2026-06-11",
+        "zoning-17-60-rezonings"
+      ]
+    },
+    {
+      "id": "Q019",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-06-11",
+        "guide-faq",
+        "pc-minutes-2026-05-14",
+        "guide-fee-schedule",
+        "guide-cup-variance"
+      ]
+    },
+    {
+      "id": "Q019",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "compplan-land-use",
+        "guide-faq",
+        "compplan-downtown",
+        "zoning-17-24-commercial",
+        "compplan-housing"
+      ]
+    },
+    {
+      "id": "Q019",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "guide-faq",
+        "pc-minutes-2026-05-14",
+        "compplan-land-use",
+        "zoning-17-24-commercial",
+        "compplan-downtown"
+      ]
+    },
+    {
+      "id": "Q020",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "staff-report-v-2026-05",
+        "guide-cup-variance",
+        "zoning-17-52-cup-variance",
+        "guide-cup-variance",
+        "zoning-17-52-cup-variance"
+      ]
+    },
+    {
+      "id": "Q020",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-52-cup-variance",
+        "zoning-17-52-cup-variance",
+        "guide-cup-variance",
+        "zoning-17-40-parking",
+        "app-v-2026-05-redacted"
+      ]
+    },
+    {
+      "id": "Q020",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-52-cup-variance",
+        "zoning-17-52-cup-variance",
+        "guide-cup-variance",
+        "staff-report-v-2026-05",
+        "app-v-2026-05-redacted"
+      ]
+    },
+    {
+      "id": "Q021",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-04-23",
+        "pc-minutes-2026-04-23",
+        "staff-report-v-2026-05",
+        "pc-minutes-2026-04-23",
+        "app-v-2026-05-redacted"
+      ]
+    },
+    {
+      "id": "Q021",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-20-residential",
+        "pc-minutes-2026-04-23",
+        "staff-report-v-2026-05",
+        "app-v-2026-05-redacted",
+        "pc-minutes-2026-04-23"
+      ]
+    },
+    {
+      "id": "Q021",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-04-23",
+        "pc-minutes-2026-04-23",
+        "pc-minutes-2026-04-23",
+        "staff-report-v-2026-05",
+        "staff-report-v-2026-05"
+      ]
+    },
+    {
+      "id": "Q022",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-06-11",
+        "pc-minutes-2026-05-14",
+        "staff-report-rz-2026-03",
+        "pc-minutes-2026-05-14",
+        "staff-report-rz-2026-03"
+      ]
+    },
+    {
+      "id": "Q022",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-05-14",
+        "zoning-17-60-rezonings",
+        "pc-minutes-2026-06-11",
+        "staff-report-rz-2026-03",
+        "staff-report-rz-2026-03"
+      ]
+    },
+    {
+      "id": "Q022",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-06-11",
+        "pc-minutes-2026-05-14",
+        "pc-minutes-2026-05-14",
+        "staff-report-rz-2026-03",
+        "staff-report-rz-2026-03"
+      ]
+    },
+    {
+      "id": "Q023",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-06-11",
+        "staff-report-rz-2026-03",
+        "staff-report-rz-2026-03",
+        "pc-minutes-2026-05-14",
+        "app-rz-2026-03-redacted"
+      ]
+    },
+    {
+      "id": "Q023",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-06-11",
+        "pc-minutes-2026-05-14",
+        "pc-minutes-2026-05-14",
+        "staff-report-rz-2026-03",
+        "pc-minutes-2026-05-14"
+      ]
+    },
+    {
+      "id": "Q023",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-06-11",
+        "pc-minutes-2026-05-14",
+        "pc-minutes-2026-05-14",
+        "pc-minutes-2026-05-14",
+        "staff-report-rz-2026-03"
+      ]
+    },
+    {
+      "id": "Q024",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "app-cup-2026-07-redacted",
+        "pc-minutes-2026-09-10",
+        "pc-minutes-2026-09-10",
+        "pc-minutes-2026-09-10",
+        "pc-minutes-2026-09-10"
+      ]
+    },
+    {
+      "id": "Q024",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-09-10",
+        "app-cup-2026-07-redacted",
+        "app-cup-2026-07-redacted",
+        "app-cup-2026-07-redacted",
+        "pc-minutes-2026-09-10"
+      ]
+    },
+    {
+      "id": "Q024",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "app-cup-2026-07-redacted",
+        "pc-minutes-2026-09-10",
+        "pc-minutes-2026-09-10",
+        "app-cup-2026-07-redacted",
+        "pc-minutes-2026-09-10"
+      ]
+    },
+    {
+      "id": "Q025",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-07-09",
+        "staff-report-spr-2026-11",
+        "pc-minutes-2026-07-09",
+        "pc-minutes-2026-07-09",
+        "staff-report-spr-2026-11"
+      ]
+    },
+    {
+      "id": "Q025",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-07-09",
+        "zoning-17-24-commercial",
+        "pc-minutes-2026-07-09",
+        "staff-report-spr-2026-11",
+        "guide-downtown-design"
+      ]
+    },
+    {
+      "id": "Q025",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-07-09",
+        "staff-report-spr-2026-11",
+        "staff-report-spr-2026-11",
+        "pc-minutes-2026-07-09",
+        "staff-report-spr-2026-11"
+      ]
+    },
+    {
+      "id": "Q026",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-05-14",
+        "comment-letter-rz-2026-03",
+        "pc-minutes-2026-06-11",
+        "comment-letter-rz-2026-03",
+        "pc-minutes-2026-05-14"
+      ]
+    },
+    {
+      "id": "Q026",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-05-14",
+        "staff-report-rz-2026-03",
+        "pc-minutes-2026-06-11",
+        "pc-minutes-2026-05-14",
+        "zoning-17-24-commercial"
+      ]
+    },
+    {
+      "id": "Q026",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-05-14",
+        "pc-minutes-2026-06-11",
+        "pc-minutes-2026-05-14",
+        "staff-report-rz-2026-03",
+        "comment-letter-rz-2026-03"
+      ]
+    },
+    {
+      "id": "Q027",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "guide-street-trees",
+        "compplan-downtown",
+        "guide-downtown-design",
+        "compplan-downtown",
+        "rfp-2026-014"
+      ]
+    },
+    {
+      "id": "Q027",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "guide-street-trees",
+        "guide-downtown-design",
+        "pc-minutes-2026-07-09",
+        "staff-report-spr-2026-11",
+        "compplan-downtown"
+      ]
+    },
+    {
+      "id": "Q027",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "guide-downtown-design",
+        "guide-street-trees",
+        "compplan-downtown",
+        "compplan-downtown",
+        "staff-report-rz-2026-03"
+      ]
+    },
+    {
+      "id": "Q028",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "compplan-downtown",
+        "compplan-downtown",
+        "compplan-downtown",
+        "compplan-downtown",
+        "compplan-downtown"
+      ]
+    },
+    {
+      "id": "Q028",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "compplan-downtown",
+        "compplan-land-use",
+        "compplan-downtown",
+        "compplan-downtown",
+        "rfp-2026-014"
+      ]
+    },
+    {
+      "id": "Q028",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "compplan-downtown",
+        "compplan-downtown",
+        "rfp-2026-014",
+        "compplan-downtown",
+        "rfp-2026-014"
+      ]
+    },
+    {
+      "id": "Q029",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "rfp-2026-014-addendum-2",
+        "rfp-2026-014-addendum-1",
+        "rfp-2026-014",
+        "rfp-2026-014",
+        "rfp-2026-014-addendum-1"
+      ]
+    },
+    {
+      "id": "Q029",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "rfp-2026-014-addendum-1",
+        "rfp-2026-014",
+        "rfp-2026-014",
+        "rfp-2026-014-addendum-2",
+        "procurement-policy"
+      ]
+    },
+    {
+      "id": "Q029",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "rfp-2026-014-addendum-1",
+        "rfp-2026-014-addendum-2",
+        "rfp-2026-014",
+        "rfp-2026-014",
+        "rfp-2026-014"
+      ]
+    },
+    {
+      "id": "Q030",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "rfp-2026-014-addendum-2",
+        "rfp-2026-014-addendum-1",
+        "rfp-2026-014-addendum-2",
+        "rfp-2026-014-addendum-2",
+        "rfp-2026-014-addendum-1"
+      ]
+    },
+    {
+      "id": "Q030",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "rfp-2026-014-addendum-2",
+        "rfp-2026-014-addendum-1",
+        "rfp-2026-014-addendum-1",
+        "rfp-2026-014-addendum-2",
+        "rfp-2026-014-addendum-2"
+      ]
+    },
+    {
+      "id": "Q030",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "rfp-2026-014-addendum-2",
+        "rfp-2026-014-addendum-2",
+        "rfp-2026-014-addendum-1",
+        "rfp-2026-014-addendum-1",
+        "rfp-2026-014-addendum-2"
+      ]
+    },
+    {
+      "id": "Q031",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "procurement-policy",
+        "rfp-2026-014",
+        "rfp-2026-014-addendum-2",
+        "rfp-2026-014",
+        "procurement-policy"
+      ]
+    },
+    {
+      "id": "Q031",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "rfp-2026-014-addendum-1",
+        "rfp-2026-014",
+        "procurement-policy",
+        "procurement-policy",
+        "rfp-2026-014-addendum-2"
+      ]
+    },
+    {
+      "id": "Q031",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "procurement-policy",
+        "rfp-2026-014-addendum-1",
+        "rfp-2026-014-addendum-2",
+        "procurement-policy",
+        "rfp-2026-014"
+      ]
+    },
+    {
+      "id": "Q032",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "rfp-2026-014",
+        "rfp-2026-014",
+        "rfp-2026-014",
+        "rfp-2026-014",
+        "rfp-2026-014"
+      ]
+    },
+    {
+      "id": "Q032",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "rfp-2026-014-addendum-1",
+        "compplan-downtown",
+        "compplan-land-use",
+        "rfp-2026-014",
+        "rfp-2026-014"
+      ]
+    },
+    {
+      "id": "Q032",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "rfp-2026-014",
+        "rfp-2026-014",
+        "rfp-2026-014-addendum-1",
+        "rfp-2026-014",
+        "compplan-downtown"
+      ]
+    },
+    {
+      "id": "Q033",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "procurement-policy",
+        "procurement-policy",
+        "rfp-2026-014",
+        "rfp-2026-014-addendum-1",
+        "procurement-policy"
+      ]
+    },
+    {
+      "id": "Q033",
+      "mode": "keyword",
+      "hit": false,
+      "top": [
+        "zoning-17-24-commercial",
+        "zoning-17-28-industrial-os",
+        "compplan-land-use",
+        "zoning-17-52-cup-variance",
+        "compplan-land-use"
+      ]
+    },
+    {
+      "id": "Q033",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "procurement-policy",
+        "rfp-2026-014",
+        "procurement-policy",
+        "rfp-2026-014-addendum-1",
+        "rfp-2026-014"
+      ]
+    },
+    {
+      "id": "Q034",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "sop-application-intake",
+        "sop-application-intake",
+        "sop-application-intake",
+        "sop-application-intake",
+        "sop-application-intake"
+      ]
+    },
+    {
+      "id": "Q034",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "sop-application-intake",
+        "sop-application-intake",
+        "sop-application-intake",
+        "zoning-17-60-rezonings",
+        "zoning-17-52-cup-variance"
+      ]
+    },
+    {
+      "id": "Q034",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "sop-application-intake",
+        "sop-application-intake",
+        "sop-application-intake",
+        "sop-application-intake",
+        "zoning-17-52-cup-variance"
+      ]
+    },
+    {
+      "id": "Q035",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "sop-hearing-notice",
+        "zoning-17-52-cup-variance",
+        "sop-hearing-notice",
+        "sop-hearing-notice",
+        "sop-hearing-notice"
+      ]
+    },
+    {
+      "id": "Q035",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "sop-hearing-notice",
+        "zoning-17-52-cup-variance",
+        "sop-hearing-notice",
+        "zoning-17-60-rezonings",
+        "guide-cup-variance"
+      ]
+    },
+    {
+      "id": "Q035",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "sop-hearing-notice",
+        "zoning-17-52-cup-variance",
+        "sop-hearing-notice",
+        "sop-hearing-notice",
+        "zoning-17-60-rezonings"
+      ]
+    },
+    {
+      "id": "Q036",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "sop-staff-report-writing",
+        "sop-staff-report-writing",
+        "sop-staff-report-writing",
+        "sop-staff-report-writing",
+        "sop-staff-report-writing"
+      ]
+    },
+    {
+      "id": "Q036",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "sop-staff-report-writing",
+        "sop-staff-report-writing",
+        "pc-minutes-2026-09-10",
+        "sop-staff-report-writing",
+        "pc-minutes-2026-04-09"
+      ]
+    },
+    {
+      "id": "Q036",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "sop-staff-report-writing",
+        "sop-staff-report-writing",
+        "sop-staff-report-writing",
+        "sop-staff-report-writing",
+        "sop-staff-report-writing"
+      ]
+    },
+    {
+      "id": "Q037",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "sop-public-counter",
+        "sop-public-counter",
+        "sop-public-counter",
+        "app-rz-2026-03-redacted",
+        "sop-public-counter"
+      ]
+    },
+    {
+      "id": "Q037",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "sop-public-counter",
+        "zoning-17-20-residential",
+        "app-v-2026-05-redacted",
+        "guide-cup-variance",
+        "staff-report-v-2026-05"
+      ]
+    },
+    {
+      "id": "Q037",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "sop-public-counter",
+        "app-rz-2026-03-redacted",
+        "sop-public-counter",
+        "sop-public-counter",
+        "sop-public-counter"
+      ]
+    },
+    {
+      "id": "Q038",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "checklist-adu-review",
+        "zoning-17-34-adu",
+        "guide-adu-permit",
+        "guide-adu-permit",
+        "guide-adu-permit"
+      ]
+    },
+    {
+      "id": "Q038",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "compplan-land-use",
+        "zoning-17-34-adu",
+        "guide-faq",
+        "guide-adu-permit",
+        "compplan-land-use"
+      ]
+    },
+    {
+      "id": "Q038",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-34-adu",
+        "guide-adu-permit",
+        "checklist-adu-review",
+        "guide-adu-permit",
+        "guide-faq"
+      ]
+    },
+    {
+      "id": "Q039",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "staff-report-draft-cup-2026-09",
+        "staff-report-draft-cup-2026-09",
+        "staff-report-draft-cup-2026-09",
+        "staff-report-draft-cup-2026-09",
+        "staff-report-draft-cup-2026-09"
+      ]
+    },
+    {
+      "id": "Q039",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-07-09",
+        "staff-report-draft-cup-2026-09",
+        "pc-minutes-2026-07-09",
+        "pc-minutes-2026-05-14",
+        "pc-minutes-2026-04-09"
+      ]
+    },
+    {
+      "id": "Q039",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "staff-report-draft-cup-2026-09",
+        "staff-report-draft-cup-2026-09",
+        "staff-report-draft-cup-2026-09",
+        "staff-report-draft-cup-2026-09",
+        "staff-report-spr-2026-11"
+      ]
+    },
+    {
+      "id": "Q040",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "ce-2026-060",
+        "ce-2026-060",
+        "ce-2026-060",
+        "ce-2026-060",
+        "ce-2026-060"
+      ]
+    },
+    {
+      "id": "Q040",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "ce-2026-060",
+        "ce-2026-060",
+        "ce-2026-060",
+        "ce-2026-052",
+        "ce-2026-052"
+      ]
+    },
+    {
+      "id": "Q040",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "ce-2026-060",
+        "ce-2026-060",
+        "ce-2026-060",
+        "ce-2026-060",
+        "ce-2026-060"
+      ]
+    },
+    {
+      "id": "Q041",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "proposal-d-meridian",
+        "pastperf-meridian",
+        "pastperf-meridian",
+        "pastperf-meridian",
+        "proposal-d-meridian"
+      ]
+    },
+    {
+      "id": "Q041",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "proposal-d-meridian",
+        "pastperf-meridian",
+        "pastperf-meridian",
+        "pastperf-meridian",
+        "proposal-d-meridian"
+      ]
+    },
+    {
+      "id": "Q041",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "proposal-d-meridian",
+        "pastperf-meridian",
+        "pastperf-meridian",
+        "pastperf-meridian",
+        "proposal-d-meridian"
+      ]
+    },
+    {
+      "id": "Q042",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "legal-memo-rz-2026-03",
+        "pc-minutes-2026-06-11",
+        "pc-minutes-2026-05-14",
+        "pc-minutes-2026-05-14",
+        "legal-memo-rz-2026-03"
+      ]
+    },
+    {
+      "id": "Q042",
+      "mode": "keyword",
+      "hit": false,
+      "top": [
+        "pc-minutes-2026-05-14",
+        "pc-minutes-2026-06-11",
+        "pc-minutes-2026-05-14",
+        "staff-report-rz-2026-03",
+        "pc-minutes-2026-05-14"
+      ]
+    },
+    {
+      "id": "Q042",
+      "mode": "hybrid",
+      "hit": false,
+      "top": [
+        "pc-minutes-2026-06-11",
+        "pc-minutes-2026-05-14",
+        "pc-minutes-2026-05-14",
+        "pc-minutes-2026-05-14",
+        "pc-minutes-2026-05-14"
+      ]
+    },
+    {
+      "id": "Q043",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "memo-land-acquisition-wharf",
+        "memo-land-acquisition-wharf",
+        "memo-land-acquisition-wharf",
+        "memo-land-acquisition-wharf",
+        "memo-land-acquisition-wharf"
+      ]
+    },
+    {
+      "id": "Q043",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "memo-land-acquisition-wharf",
+        "memo-land-acquisition-wharf",
+        "compplan-land-use",
+        "memo-land-acquisition-wharf",
+        "memo-land-acquisition-wharf"
+      ]
+    },
+    {
+      "id": "Q043",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "memo-land-acquisition-wharf",
+        "memo-land-acquisition-wharf",
+        "memo-land-acquisition-wharf",
+        "memo-land-acquisition-wharf",
+        "memo-land-acquisition-wharf"
+      ]
+    },
+    {
+      "id": "Q044",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "app-rz-2026-03-redacted",
+        "staff-report-rz-2026-03",
+        "app-rz-2026-03",
+        "app-rz-2026-03",
+        "app-rz-2026-03-redacted"
+      ]
+    },
+    {
+      "id": "Q044",
+      "mode": "keyword",
+      "hit": false,
+      "top": [
+        "staff-report-rz-2026-03",
+        "pc-minutes-2026-06-11",
+        "pc-minutes-2026-05-14",
+        "sop-application-intake",
+        "sop-staff-report-writing"
+      ]
+    },
+    {
+      "id": "Q044",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "pc-minutes-2026-06-11",
+        "pc-minutes-2026-05-14",
+        "staff-report-rz-2026-03",
+        "pc-minutes-2026-05-14",
+        "app-rz-2026-03"
+      ]
+    },
+    {
+      "id": "Q053",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "guide-adu-permit",
+        "zoning-17-34-adu-2024",
+        "zoning-17-34-adu-2024",
+        "zoning-17-34-adu-2024",
+        "guide-faq"
+      ]
+    },
+    {
+      "id": "Q053",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-34-adu-2024",
+        "zoning-17-34-adu",
+        "guide-faq",
+        "guide-adu-permit",
+        "zoning-17-34-adu"
+      ]
+    },
+    {
+      "id": "Q053",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-34-adu-2024",
+        "guide-adu-permit",
+        "zoning-17-34-adu",
+        "guide-faq",
+        "zoning-17-34-adu-2024"
+      ]
+    },
+    {
+      "id": "Q054",
+      "mode": "vector",
+      "hit": true,
+      "top": [
+        "guide-adu-permit",
+        "zoning-17-34-adu",
+        "guide-faq",
+        "guide-adu-permit",
+        "guide-adu-permit"
+      ]
+    },
+    {
+      "id": "Q054",
+      "mode": "keyword",
+      "hit": true,
+      "top": [
+        "zoning-17-34-adu",
+        "guide-adu-permit",
+        "zoning-17-34-adu",
+        "guide-adu-permit",
+        "staff-report-spr-2026-11"
+      ]
+    },
+    {
+      "id": "Q054",
+      "mode": "hybrid",
+      "hit": true,
+      "top": [
+        "zoning-17-34-adu",
+        "guide-adu-permit",
+        "guide-faq",
+        "zoning-17-34-adu",
+        "guide-adu-permit"
+      ]
+    }
+  ]
+}

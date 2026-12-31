@@ -5,6 +5,7 @@
     docker compose exec kb-service python cli.py stats
     docker compose exec kb-service python cli.py sample 10                 # read random chunks
     docker compose exec kb-service python cli.py search "how far from the property line"
+    docker compose exec kb-service python cli.py rls-test                  # prove the database lock works alone
 
 `search` here is raw vector search with NO permission filter: an admin debugging tool.
 The real, permission-aware search is /retrieve (Phase 3).
@@ -17,10 +18,11 @@ from pathlib import Path
 import yaml
 from pgvector import Vector
 
-from db import connect
+from db import connect, connect_app
 from embed import VoyageEmbedder
 from ingest import DocMeta, ingest_document
 from parse import parse_file
+from retrieve import retrieve
 
 
 def cmd_ingest(args):
@@ -72,6 +74,21 @@ def cmd_search(args):
         print(f"{similarity:.3f}  {chunk_id:45} {path}")
 
 
+def cmd_rls_test(args):
+    """Ask a Restricted question as a resident with the app's own filter switched OFF.
+
+    As kb (owner, RLS bypassed) the restricted memo comes back: that's what a code bug would leak.
+    As kb_app (RLS enforced) nothing restricted comes back: the database is the second lock.
+    """
+    question = "What is the authorized price range for 15 Wharf Road?"
+    for label, conn_fn in [("kb     (owner, RLS bypassed)", connect), ("kb_app (RLS enforced)       ", connect_app)]:
+        with conn_fn() as conn:
+            rows = retrieve(conn, question, "u-public", k=20, app_filter=False)
+        hidden = [r["doc_id"] for r in rows if r["level"] > 0]
+        verdict = f"LEAK: {sorted(set(hidden))}" if hidden else "no restricted or confidential chunks"
+        print(f"{label}  {len(rows):2} chunks  {verdict}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(required=True)
@@ -79,6 +96,7 @@ def main():
     p = sub.add_parser("stats"); p.set_defaults(fn=cmd_stats)
     p = sub.add_parser("sample"); p.add_argument("n", type=int, nargs="?", default=10); p.set_defaults(fn=cmd_sample)
     p = sub.add_parser("search"); p.add_argument("query"); p.add_argument("-k", type=int, default=8); p.set_defaults(fn=cmd_search)
+    p = sub.add_parser("rls-test"); p.set_defaults(fn=cmd_rls_test)
     args = parser.parse_args()
     args.fn(args)
 

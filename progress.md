@@ -19,7 +19,7 @@
 - [x] API keys are in `.env`: Anthropic, plus an embeddings provider (Voyage or OpenAI)
 - [x] `data/facts.yaml` is written
 - [x] About 60 docs are generated in `data/docs/`, with the seeded edge cases, and each has been skimmed
-- [ ] Explain note: `docs/notes/phase-0.md`
+- [x] Explain note: `docs/notes/phase-0.md`
 
 ## Day 2 (Sat Dec 5): Phase 1 test data, then Phase 2 ingestion
 - [x] `data/golden_questions.yaml` has about 60 questions, including ~10 unanswerable and ~8 permission traps
@@ -30,9 +30,9 @@
 - [x] Explain notes: phase-1, phase-2
 
 ## Day 3 (Sun Dec 6): Phase 3 retrieval, then Phase 4 answers
-- [ ] `/retrieve` does hybrid search (vector, keyword, RRF), filters by permissions and current version, and connects as a limited app role with RLS on
-- [ ] hit@5 is recorded for vector-only and for hybrid
-- [ ] The permission matrix at the retrieval layer shows 0 leaks
+- [x] `/retrieve` does hybrid search (vector, keyword, RRF), filters by permissions and current version, and connects as a limited app role with RLS on
+- [x] hit@5 is recorded for vector-only and for hybrid
+- [x] The permission matrix at the retrieval layer shows 0 leaks
 - [ ] `/answer` returns citations and the disclaimer, the sufficiency gate abstains when it should, and `/verify` works
 - [ ] 20 golden answers have been read, and the unanswerable ones abstain
 - [ ] Explain notes: phase-3, phase-4
@@ -78,3 +78,6 @@ Never cut the permission-leak tests, the eval baseline, the red-team suite or th
 ## Daily log
 <!-- One line per day: date: hours: what landed: blockers -->
 - Dec 3: Phase 0 service + Dockerfile done; style switched to scaffolding; compose stack scaffolded
+- Dec 4: Phase 1 started, data created
+- Dec 6: Phase 1 done. Data tests created and tested. Phase 2 done, data ingested, ingestion checks pass.
+-
